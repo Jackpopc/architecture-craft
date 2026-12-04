@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Craft"
+  short_description: "Create, review, and refine architecture views using C4, evide..."
+  default_prompt: "Use $architecture-craft to review this architecture sketch and redraw the appropriate views."

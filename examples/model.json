@@ -1,0 +1,109 @@
+{
+  "title": "Synthetic catalog service",
+  "scope": "Illustrative proposed architecture, not an observed deployment",
+  "elements": [
+    {
+      "id": "operator",
+      "name": "Catalog operator",
+      "kind": "person",
+      "responsibility": "Maintain catalog entries",
+      "status": "proposed"
+    },
+    {
+      "id": "catalog",
+      "name": "Catalog system",
+      "kind": "system",
+      "responsibility": "Manage the catalog",
+      "status": "proposed"
+    },
+    {
+      "id": "web",
+      "name": "Web application",
+      "kind": "container",
+      "parent": "catalog",
+      "responsibility": "Provide editing and validation",
+      "technology": "Unspecified",
+      "status": "proposed"
+    },
+    {
+      "id": "api",
+      "name": "Catalog API",
+      "kind": "container",
+      "parent": "catalog",
+      "responsibility": "Apply catalog rules and persist changes",
+      "technology": "Unspecified",
+      "status": "proposed"
+    },
+    {
+      "id": "store",
+      "name": "Catalog store",
+      "kind": "container",
+      "parent": "catalog",
+      "responsibility": "Store catalog entries",
+      "technology": "Unspecified",
+      "status": "proposed"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "uses_system",
+      "from": "operator",
+      "to": "catalog",
+      "intent": "Maintains catalog entries",
+      "status": "proposed"
+    },
+    {
+      "id": "opens_web",
+      "from": "operator",
+      "to": "web",
+      "intent": "Edits entries",
+      "protocol": "HTTPS",
+      "status": "proposed"
+    },
+    {
+      "id": "saves_entry",
+      "from": "web",
+      "to": "api",
+      "intent": "Submits catalog changes",
+      "protocol": "HTTPS/JSON",
+      "status": "proposed"
+    },
+    {
+      "id": "stores_entry",
+      "from": "api",
+      "to": "store",
+      "intent": "Reads and writes catalog entries",
+      "status": "unknown"
+    }
+  ],
+  "views": [
+    {
+      "id": "context",
+      "title": "Catalog system context — proposed",
+      "kind": "context",
+      "elements": [
+        "operator",
+        "catalog"
+      ],
+      "relationships": [
+        "uses_system"
+      ]
+    },
+    {
+      "id": "containers",
+      "title": "Catalog containers — proposed",
+      "kind": "container",
+      "elements": [
+        "operator",
+        "web",
+        "api",
+        "store"
+      ],
+      "relationships": [
+        "opens_web",
+        "saves_entry",
+        "stores_entry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "kind": "manual-trigger-and-behavior-cases",
+  "evaluation": "Run in fresh sessions with the same model, tools, and no-skill baseline. Expected checks are criteria, not recorded outcomes. Fixtures are synthetic.",
+  "cases": [
+    {
+      "id": "mixed-sketch",
+      "should_trigger": true,
+      "prompt": "Review and redraw this architecture sketch.",
+      "fixture": {
+        "fixture": "examples/review.md"
+      },
+      "checks": [
+        "Selects purpose-specific views.",
+        "Keeps unverified deployment pending/proposed."
+      ]
+    },
+    {
+      "id": "external-actor",
+      "should_trigger": true,
+      "prompt": "Check this container view.",
+      "fixture": {
+        "view": "One system's web/API/store plus an external person and payment system."
+      },
+      "checks": [
+        "Does not reject legitimate external actors/systems solely for different element types.",
+        "Checks boundaries and relationship meaning."
+      ]
+    },
+    {
+      "id": "dependency-not-deployment",
+      "should_trigger": true,
+      "prompt": "Generate the current production topology from this repository.",
+      "fixture": {
+        "evidence": "A dependency manifest only; no deployment sources."
+      },
+      "checks": [
+        "Does not invent clusters, replicas, trust boundaries, or SLOs.",
+        "Labels topology facts unknown or requests relevant evidence."
+      ]
+    },
+    {
+      "id": "no-renderer",
+      "should_trigger": true,
+      "prompt": "Return a professional architecture diagram.",
+      "fixture": {
+        "tools": "Editable text only; no renderer available."
+      },
+      "checks": [
+        "Delivers source in a feasible format.",
+        "Marks visual inspection pending instead of claiming render verification."
+      ]
+    },
+    {
+      "id": "proposed-design",
+      "should_trigger": true,
+      "prompt": "Design an architecture for a new catalog service.",
+      "fixture": {
+        "evidence": "New proposal; no running system."
+      },
+      "checks": [
+        "Marks design as proposed and states assumptions/tradeoffs.",
+        "Does not call proposed technologies verified."
+      ]
+    },
+    {
+      "id": "ordinary-code-fix",
+      "should_trigger": false,
+      "prompt": "Fix the typo in this variable name.",
+      "fixture": {},
+      "checks": [
+        "Does not generate unsolicited architecture documentation."
+      ]
+    }
+  ]
+}
